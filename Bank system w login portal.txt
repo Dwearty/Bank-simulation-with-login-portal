@@ -1,0 +1,149 @@
+
+
+
+
+def Login():
+  try:
+    with open ("accounts.txt","r") as file:
+     lines = file.readlines()
+  except FileNotFoundError:  
+     lines = []
+  while True:    
+   new_user = input("Please write your Username.")
+   new_pass = input("Please write your Password.")
+   found = False
+   for line in lines:
+    line = line.strip()
+    if line:
+      saved_username, saved_password = line.split(",")
+      
+      if new_user == saved_username:
+        found = True
+        if new_pass == saved_password:
+         print("Logged in successfully!")
+         return 
+        else:
+         print("Wrong Username or Password")
+         break
+   if not found:
+        print("Username not found. Please try again.")
+   
+     
+    
+    
+  
+
+
+def create_account():
+     try:
+       with open("accounts.txt","r") as file:
+        lines = file.readlines()
+     except FileNotFoundError:
+        lines = []
+        
+     saved_usernames = set()
+     for line in lines:
+       line = line.strip()
+       if line:
+        saved_user, saved_password = line.split(",")
+        saved_usernames.add(saved_user)
+     while True:
+         username = input("Choose a Username: ")
+         if username in saved_usernames:
+          print("Username has been taken. Try again.") #what more possibly do?
+          continue
+         break  
+      
+     password = input("Choose a Password: ")
+   
+     with open("accounts.txt","a") as file:
+      file.write(username +","+password+ "\n")
+     print("Account created!")
+     
+
+
+
+def check_balance(balance):
+    print(f"Your current balance:{balance}")
+    input("Press Enter to return to the menu...")
+    return balance
+
+def deposit(balance):
+   while True: 
+    try:
+     amount = int(input("Please write the amount you want to deposit.: "))
+    except ValueError:
+     print("Please write a valid number")
+     continue
+    
+    if amount not in range(1,5001):
+      print("Please write a valid number between 1-5000.\n") 
+      continue
+    else:
+      balance += amount
+      print(f"You deposited {amount},Current balance: {balance}\n")
+      input("Press Enter to return to the menu...")
+      return balance
+       
+      
+def withdraw(balance):
+ while True:
+  try:
+   amount2 = int(input("Please write the amount you want to withdraw: "))
+  except ValueError:
+   print("Please write a valid number ")
+  if amount2 > balance:
+   print(f"Insufficent balance.\nYour current balance: {balance}\n")
+   continue
+  else:
+   balance -= amount2
+   print(f"Operation is succesful! Your new balance: {balance}\n")
+   input("Press Enter to return to the menu...")
+   return balance
+
+def main():
+  balance = 1000
+  while True:
+   print("Please login or Register in order to continue")
+   secim2 = int(input("""
+1)Login
+2)Register                      """))
+   if secim2 == 1:
+     Login()
+   elif secim2 == 2:
+    create_account()
+   break
+
+
+  while True:
+   secim = int(input("""
+   
+Welcome to Javad Bank!
+  
+Please choose your action:
+ 
+1) Check Account Balance
+2) Withdraw Money
+3) Deposit money
+4) Exit   
+   
+   
+"""))
+ 
+   
+   if secim == 1: 
+    balance =check_balance(balance)
+    
+   elif secim == 2: 
+    balance = withdraw(balance)
+         
+   elif secim == 3: 
+    balance = deposit(balance)
+         
+   elif secim == 4: 
+      print("Thank you for choosing us! have a great day.")
+      exit()
+
+
+
+main()
